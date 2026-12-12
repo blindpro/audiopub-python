@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "audiopub-client"
+name = "audiopub"
 version = "0.1.0"
-description = "Python client for audiopub.site, an open audio sharing platform."
+description = "Python API for audiopub.site, an open audio sharing platform."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

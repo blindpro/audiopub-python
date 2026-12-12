@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: audiopub
+Version: 0.1.0
+Summary: Python API for audiopub.site, an open audio sharing platform.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: requests>=2.31
+Requires-Dist: beautifulsoup4>=4.12
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+
+# audiopub-client
+
+Python client for [audiopub.site](https://audiopub.site), an open audio sharing platform.
+
+Early work.

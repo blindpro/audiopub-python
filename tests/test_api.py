@@ -1,0 +1,13 @@
+from urllib.parse import urlparse
+from audiopub import api
+def test_get_audio_links():
+    links = api.get_audio_links(1)
+    assert len(links) >0
+def test_audio_to_download():
+    links = api.get_audio_links(1)
+    link = links[1]
+    download_link = api.convert_to_download(link)
+    assert "listen" not in download_link
+    parsed = urlparse(download_link)
+    assert parsed.scheme in parsed
+    assert parsed.netloc in parsed
