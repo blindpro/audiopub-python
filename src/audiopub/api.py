@@ -11,7 +11,7 @@ def get_url(page):
     return url
 def get_audio_links(page):
     url = get_url(page)
-    response = requests.get(url)
+    response = requests.get(url,timeout = 5)
     parser = soup(response.content,"html.parser")
     links = parser.find_all("a")
     good_links = []
@@ -42,7 +42,7 @@ def get_download_links(page):
     return download_links
 def get_title(link):
     new_link = convert_to_audio(link)
-    response = requests.get(new_link)
+    response = requests.get(new_link,timeout = 5)
     parser = soup(response.text,"html.parser")
     title = parser.find("h1")
     if(title is None):
