@@ -24,16 +24,16 @@ def get_audio_links(page):
             good_links.append(urljoin(base,link))
     return good_links
 def convert_to_download(link):
-    if("listen" not in link):
-        return None
     parts = urlparse(link)
+    if("listen" not in parts.path):
+        return None
     path = parts.path.replace("/listen","/audio",1)
     return urlunparse(parts._replace(path = path))
 def convert_to_audio(link):
     parts = urlparse(link)
     if("audio" not in parts.path):
         return None
-    path = parts.path.replace("/audio","/listen")
+    path = parts.path.replace("/audio","/listen",1)
     return urlunparse(parts._replace(path = path))
 def get_download_links(page):
     links = get_audio_links(page)
