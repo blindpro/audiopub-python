@@ -7,8 +7,14 @@ base_url = "https://audiopub.site/?sort=createdAt&order=DESC&page="
 def get_url(page):
     url = base_url+str(page)
     return url
+def page_valid(page):
+    if page<1 or page>=1000000:
+        return False
+    return True
 def get_audio_links(page):
     url = get_url(page)
+    if not page_valid(page):
+        return None
     response = requests.get(url,timeout = 5)
     response.raise_for_status()
     parser = soup(response.content,"html.parser")
@@ -20,6 +26,8 @@ def get_audio_links(page):
             continue
         if("listen"  in link):
             good_links.append(urljoin(base,link))
+    if len(good_links) == 0:
+        return None
     return good_links
 def convert_to_download(link):
     parts = urlparse(link)
@@ -34,10 +42,16 @@ def convert_to_audio(link):
     path = parts.path.replace("/audio","/listen",1)
     return urlunparse(parts._replace(path = path))
 def get_download_links(page):
+    if not page_valid(page):
+        return None
     links = get_audio_links(page)
+    if links is None:
+        return None
     download_links = []
     for link in links:
         download_links.append(convert_to_download(link))
+    if len(download_links) == 0:
+        return None
     return download_links
 def get_title(link):
     new_link = convert_to_audio(link)

@@ -13,3 +13,9 @@ def test_audio_to_download():
     assert parsed.netloc in parsed
 def test_valid():
     assert api.is_valid("test test test") == False
+def test_invalid_page():
+    links = api.get_audio_links(8000)
+    assert links == None
+def test_invalid_download_page():
+    links = api.get_download_links(8000)
+    assert links == None
