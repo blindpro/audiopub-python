@@ -10,7 +10,10 @@ def get_link(page,title,download = True):
     links = api.get_audio_links(page)
     for link in links:
         if api.get_title(link) == title:
-            return api.convert_to_download(link)
+            if download == true:
+                return api.convert_to_download(link)
+            else:
+                return link
     return None
 def download(link):
     if not api.is_valid(link):
