@@ -11,3 +11,5 @@ def test_audio_to_download():
     parsed = urlparse(download_link)
     assert parsed.scheme in parsed
     assert parsed.netloc in parsed
+def test_valid():
+    assert api.is_valid("test test test") == False

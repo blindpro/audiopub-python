@@ -48,3 +48,7 @@ def get_title(link):
     if(title is None):
         return None
     return title.text
+def is_valid(link):
+    if base in link and "listen" in link or base in link and "download" in link:
+        return True
+    return False
