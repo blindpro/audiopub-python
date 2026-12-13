@@ -1,9 +1,7 @@
 import requests
-import os
 from  bs4 import BeautifulSoup as soup
 from urllib.parse import urljoin
 from urllib.parse import urlparse, urlunparse
-import re
 base = "https://audiopub.site"
 base_url = "https://audiopub.site/?sort=createdAt&order=DESC&page="
 def get_url(page):
