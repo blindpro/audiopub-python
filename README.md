@@ -1,5 +1,9 @@
-# audiopub-client
+# audiopub
 
-Python client for [audiopub.site](https://audiopub.site), an open audio sharing platform.
+Python API for [audiopub.site](https://audiopub.site), an open audio sharing platform.
 
-Early work.
+# what it is
+
+Audiopub is a package that allows users to brows and download from audiopub.site using python.
+
+It includes functions to pull pages, search a page, and download audios.
