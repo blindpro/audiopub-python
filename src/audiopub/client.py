@@ -14,7 +14,7 @@ def get_link(title,page,download = True):
         return None
     for link in links:
         if api.get_title(link) == title:
-            if download == true:
+            if download == True:
                 return api.convert_to_download(link)
             else:
                 return link
