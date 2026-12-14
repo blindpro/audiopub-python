@@ -37,7 +37,9 @@ def convert_to_download(link):
     return urlunparse(parts._replace(path = path))
 def convert_to_audio(link):
     parts = urlparse(link)
-    if("audio" not in parts.path):
+    if "listen" in parts.path:
+        return link
+    if("listen"  in parts.path):
         return None
     path = parts.path.replace("/audio","/listen",1)
     return urlunparse(parts._replace(path = path))
