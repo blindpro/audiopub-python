@@ -23,8 +23,15 @@ def download(link):
     if not api.is_valid(link):
         return False
     title = api.get_title(link)
-    response = requests.get(link,stream = True,timeout = 5)
+    link = api.convert_to_download(link)
+    response = requests.get(link,stream = True,timeout = 30)
     response.raise_for_status()
-    with open(title+".ogg","wb") as file:
-        for chunk in response.iter_content(chunk_size=8192):
-            file.write(chunk)
+    file_name = api.clean_filename(title)+".ogg"
+    try:
+        with open(file_name,"wb") as file:
+            for chunk in response.iter_content(chunk_size=8192):
+                if chunk:
+                    file.write(chunk)
+    finally:
+        response.close()
+    return file_name

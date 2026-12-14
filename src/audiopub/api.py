@@ -1,3 +1,4 @@
+import re
 import requests
 from  bs4 import BeautifulSoup as soup
 from urllib.parse import urljoin
@@ -30,17 +31,19 @@ def get_audio_links(page):
         return None
     return good_links
 def convert_to_download(link):
-    parts = urlparse(link)
-    if("listen" not in parts.path):
+    if not is_valid(link):
         return None
+    parts = urlparse(link)
+    if("listen" not in parts.path and "audio" in parts.path):
+        return link
     path = parts.path.replace("/listen","/audio",1)
     return urlunparse(parts._replace(path = path))
 def convert_to_audio(link):
+    if not is_valid(link):
+        return None
     parts = urlparse(link)
     if "listen" in parts.path:
         return link
-    if("listen"  in parts.path):
-        return None
     path = parts.path.replace("/audio","/listen",1)
     return urlunparse(parts._replace(path = path))
 def get_download_links(page):
@@ -65,6 +68,9 @@ def get_title(link):
         return None
     return title.text
 def is_valid(link):
-    if base in link and "listen" in link or base in link and "download" in link:
+    parsed = urlparse(link)
+    if parsed.hostname == "audiopub.site" and parsed.path.startswith("/listen") or parsed.hostname == "audiopub.site" and parsed.path.startswith("/audio"):
         return True
     return False
+def clean_filename(name):
+    return re.sub(r'[<>:"/\\|?*]', "_", name)

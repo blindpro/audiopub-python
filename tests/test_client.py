@@ -13,7 +13,7 @@ def test_get_link():
     parsed = urlparse(link)
     assert parsed.scheme == "https"
     assert parsed.netloc in parsed
-    assert "audio" in link
+    assert parsed.path.startswith("/audio")
 def test_get_invalid_link():
     link = client.get_link("testlbozo69",1)
     assert link is None
