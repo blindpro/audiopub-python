@@ -68,7 +68,7 @@ def get_title(link):
     new_link = convert_to_audio(link)
     response = requests.get(new_link,timeout = 5)
     response.raise_for_status()
-    parser = soup(response.text,"html.parser")
+    parser = soup(response.content,"html.parser")
     title = parser.find("h1")
     if(title is None):
         return None
