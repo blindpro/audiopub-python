@@ -24,3 +24,6 @@ def test_search():
     assert len(links) >0
     link = links[0]
     assert api.is_valid(link)
+def test_search_incoding():
+    links = api.search("a game")
+    assert len(links)>0

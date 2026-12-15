@@ -2,7 +2,7 @@ import re
 import requests
 from  bs4 import BeautifulSoup as soup
 from urllib.parse import urljoin
-from urllib.parse import urlparse, urlunparse
+from urllib.parse import urlparse, urlunparse,quote
 base = "https://audiopub.site"
 base_url = "https://audiopub.site/?sort=createdAt&order=DESC&page="
 search_url = "https://audiopub.site/search?q="
@@ -81,7 +81,7 @@ def is_valid(link):
 def clean_filename(name):
     return re.sub(r'[<>:"/\\|?*]', "_", name)
 def build_search_url(query):
-    return search_url+query
+    return quote(search_url+query,safe=":/?=&")
 def search(query):
     url = build_search_url(query)
     links = get_audio_links(url)
