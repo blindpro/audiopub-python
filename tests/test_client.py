@@ -24,3 +24,6 @@ def test_download():
     file_path = Path(name)
     assert file_path.is_file()
     file_path.unlink()
+def test_search():
+    titles = client.search("fortnite",output_links = False)
+    assert len(titles)>0

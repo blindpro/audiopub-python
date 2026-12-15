@@ -35,3 +35,14 @@ def download(link):
     finally:
         response.close()
     return file_name
+def search(query,output_links = True):
+    links = api.search(query)
+    if links is None:
+        return None
+    if output_links:
+        return links
+    else:
+        titles = []
+        for link in links:
+            titles.append(api.get_title(link))
+        return titles

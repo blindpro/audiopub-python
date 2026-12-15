@@ -85,4 +85,6 @@ def build_search_url(query):
 def search(query):
     url = build_search_url(query)
     links = get_audio_links(url)
+    if links is None:
+        return None
     return links
