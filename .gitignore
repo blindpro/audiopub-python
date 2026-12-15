@@ -2,3 +2,6 @@
 *.vscode/
 *__pycache__/
 learning.md
+*.egg-info/
+dist/
+build/
