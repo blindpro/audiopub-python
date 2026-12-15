@@ -5,6 +5,7 @@ from urllib.parse import urljoin
 from urllib.parse import urlparse, urlunparse
 base = "https://audiopub.site"
 base_url = "https://audiopub.site/?sort=createdAt&order=DESC&page="
+search_url = "https://audiopub.site/search?q="
 def get_url(page):
     url = base_url+str(page)
     return url
@@ -13,8 +14,13 @@ def page_valid(page):
         return False
     return True
 def get_audio_links(page):
-    url = get_url(page)
-    if not page_valid(page):
+    if isinstance(page,int):
+        if not page_valid(page):
+            return None
+        url = get_url(page)
+    elif isinstance(page,str):
+        url = page
+    else:
         return None
     response = requests.get(url,timeout = 5)
     response.raise_for_status()
@@ -74,3 +80,9 @@ def is_valid(link):
     return False
 def clean_filename(name):
     return re.sub(r'[<>:"/\\|?*]', "_", name)
+def build_search_url(query):
+    return search_url+query
+def search(query):
+    url = build_search_url(query)
+    links = get_audio_links(url)
+    return links

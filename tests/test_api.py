@@ -19,3 +19,8 @@ def test_invalid_page():
 def test_invalid_download_page():
     links = api.get_download_links(8000)
     assert links == None
+def test_search():
+    links = api.search("fortnite")
+    assert len(links) >0
+    link = links[0]
+    assert api.is_valid(link)
