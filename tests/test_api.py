@@ -26,3 +26,6 @@ def test_search():
 def test_search_incoding():
     links = api.search("a game")
     assert len(links)>0
+def test_get_titles():
+    titles = api.get_page_titles(1)
+    assert len(titles)>0

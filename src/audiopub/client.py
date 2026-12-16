@@ -1,12 +1,9 @@
 import requests
 from . import  api
 def get_page(page):
-    titles = []
-    links = api.get_audio_links(page)
-    if links is None:
+    titles = api.get_page_titles(page)
+    if titles is None:
         return None
-    for link in links:
-        titles.append(api.get_title(link))
     return titles
 def get_link(title,page,download = True):
     links = api.get_audio_links(page)
@@ -21,7 +18,7 @@ def get_link(title,page,download = True):
     return None
 def download(link):
     if not api.is_valid(link):
-        return False
+        return None
     title = api.get_title(link)
     link = api.convert_to_download(link)
     response = requests.get(link,stream = True,timeout = 30)

@@ -72,7 +72,28 @@ def get_title(link):
     title = parser.find("h1")
     if(title is None):
         return None
-    return title.text
+    return title.text.strip()
+
+def get_page_titles(page):
+    if not page_valid(page):
+        return None
+    url = get_url(page)
+    response = requests.get(url, timeout=5)
+    response.raise_for_status()
+    parser = soup(response.content, "html.parser")
+    heading = parser.find("h2",string="Audio list sorted by date descending")
+    if heading is None:
+        return None
+    titles = []
+    for article in heading.find_all_next("article", class_="audio-item"):
+        link = article.find("a", href=True)
+        if link is None:
+            continue
+        text = link.get_text(strip=True)
+        if not text:
+            continue
+        titles.append(text)
+    return titles if titles else None
 def is_valid(link):
     parsed = urlparse(link)
     if parsed.hostname == "audiopub.site" and parsed.path.startswith("/listen") or parsed.hostname == "audiopub.site" and parsed.path.startswith("/audio"):
