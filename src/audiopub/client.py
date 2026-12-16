@@ -9,12 +9,13 @@ def get_link(title,page,download = True):
     links = api.get_audio_links(page)
     if links is None:
         return None
-    for link in links:
-        if api.get_title(link) == title:
-            if download == True:
-                return api.convert_to_download(link)
-            else:
-                return link
+    titles = api.get_page_titles(page)
+    for index, title_value in enumerate(titles):
+        if title_value == title:
+            if(download):
+                return api.convert_to_download(links[index])
+            elif not download:
+                return links[index]
     return None
 def download(link):
     if not api.is_valid(link):
